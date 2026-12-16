@@ -1,0 +1,27 @@
+# Starts a PostgreSQL database for local development.
+#   docker compose up -d     -> start in the background
+#   docker compose down      -> stop (your data is kept)
+#   docker compose down -v   -> stop AND delete all data
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: jobtracker-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: jobtracker
+      POSTGRES_PASSWORD: jobtracker
+      POSTGRES_DB: jobtracker
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Creates the extra "jobtracker_test" database used by `npm test`
+      - ./server/src/db/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U jobtracker']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
