@@ -136,7 +136,7 @@ In development, Vite runs the frontend on `:5173` and forwards `/api` to Express
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/job-application-tracker.git
+git clone https://github.com/omadzayka/JobApplicationTracker
 cd job-application-tracker
 npm install          # installs server + client in one go (npm workspaces)
 ```
@@ -335,6 +335,14 @@ See **[CONTRIBUTING.md](CONTRIBUTING.md)** for the full workflow and **[docs/STE
 - Project idea inspired by [Mocklingo](https://mocklingo.com)'s list of portfolio project ideas
 - Company logos by [Logo.dev](https://www.logo.dev)
 - Icons by [Lucide](https://lucide.dev)
+
+## Challenges and Debugs
+
+| `container name "/jobtracker-db" is already in use` | A database container from an earlier copy exists. Run `docker rm -f jobtracker-db`, then `docker compose up -d`, `npm run db:migrate` and `npm run db:seed`. |
+| `EADDRINUSE: address already in use :::4000` | The app is already running in another terminal. Close it, or run `Stop-Process -Name node -Force` (Windows). |
+| Blank page with no errors | A file such as `client/index.html` or `client/src/main.jsx` is empty. Check for empty files and restore them. |
+| `Failed to resolve import "./pages/…"` | A file name is misspelled or has the wrong capital letters. Names must match exactly, because Linux (GitHub Actions, Render) treats `Dashboard.jsx` and `DashBoard.jsx` as different files. |
+| `Invalid package.json: Unexpected end of JSON input` | `package.json` is empty. Restore its contents. |
 
 ## License
 
