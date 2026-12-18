@@ -1,7 +1,8 @@
 # JobTrack — Job Application Tracker
+GITHUB REPOSITORY LINK = https://github.com/omadzayka/JobApplicationTracker
 
 <!-- After you push to GitHub, replace YOUR-USERNAME below so the badge shows your CI status -->
-[![CI](https://github.com/YOUR-USERNAME/job-application-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR-USERNAME/job-application-tracker/actions/workflows/ci.yml)
+[![CI](https://github.com/omadzayka/job-application-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/omadzayka/job-application-tracker/actions/workflows/ci.yml)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-22-339933?logo=node.js&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
